@@ -36,11 +36,13 @@ namespace LongPressExit
                 return;
             }
 
+            bool quitPatch = ApplyPatch(typeof(ApplicationQuitPatch), "Application.Quit()");
             bool mainPatch = ApplyPatch(typeof(GameMainObjectPatch), "GameMainObject.LateUpdate");
             bool processPatch = ApplyPatch(typeof(GameProcessPatch), "GameProcess.OnUpdate");
-            MelonLogger.Msg("[" + BuildInfo.Name + "] Patch status: GameMainObject="
-                + Status(mainPatch) + ", GameProcess=" + Status(processPatch));
-            _initialized = mainPatch || processPatch;
+            MelonLogger.Msg("[" + BuildInfo.Name + "] Patch status: Application.Quit()="
+                + Status(quitPatch) + ", GameMainObject=" + Status(mainPatch)
+                + ", GameProcess=" + Status(processPatch));
+            _initialized = quitPatch || mainPatch || processPatch;
         }
 
         public override void OnGUI()

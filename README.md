@@ -3,6 +3,7 @@
 这是一个面向 **.NET Framework 4.7.2 + MelonLoader** 的 MelonLoader mod，为不包含相关功能的原版 Dll 添加：
 
 - 按住任意配置的 Select 按钮十秒退出游戏，并显示倒计时和进度条。
+- 拦截无参数的 `Application.Quit()`，写入日志后立即结束游戏进程，跳过 Unity 的正常退出流程。
 - 游戏进行中按配置的 TrackSkip 按键，结束当前游戏并 TrackSkip 。
 
 ## MelonPreferences 配置
@@ -20,6 +21,7 @@ TrackSkipAlternateKey = "KeypadPlus"
 
 ## 项目结构
 
+- `patch/ApplicationQuit.cs`：强制退出补丁。
 - `patch/GameMainObject.cs`：长按退出和提示 UI。
 - `patch/GameProcess.cs`：TrackSkip 流程结束补丁。
 - `Preferences.cs`：MelonPreferences 配置定义、读取和按键解析。

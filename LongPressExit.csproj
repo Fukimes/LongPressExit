@@ -20,6 +20,7 @@
   <ItemGroup>
     <Compile Include="Main.cs" />
     <Compile Include="Preferences.cs" />
+    <Compile Include="patch\ApplicationQuit.cs" />
     <Compile Include="patch\GameMainObject.cs" />
     <Compile Include="patch\GameProcess.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

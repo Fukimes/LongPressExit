@@ -16,6 +16,9 @@ namespace LongPressExit.Patch
         private const float LongPressSeconds = 10f;
         private const float PromptDelaySeconds = 2f;
 
+        // Keep the call indirect so JIT inlining cannot bypass the quit prefix.
+        private static readonly Action QuitApplication = Application.Quit;
+
         private static bool _isQuitting;
         private static bool _exitRequested;
         private static float _longPressStartTime;
@@ -54,7 +57,7 @@ namespace LongPressExit.Patch
                 }
                 finally
                 {
-                    Application.Quit();
+                    QuitApplication();
                 }
             }
         }
